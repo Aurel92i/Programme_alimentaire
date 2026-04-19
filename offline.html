@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Hors-ligne · Programme</title>
+<meta name="theme-color" content="#0e0e0c">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icons/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,500;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e0c;
+    --bg-elev: #1f1f1c;
+    --ink: #f4efe4;
+    --ink-soft: #a8a299;
+    --ink-muted: #6e6860;
+    --line: #2a2a27;
+    --accent: #d4ff3a;
+    --accent-warn: #ff5a1f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Fraunces', Georgia, serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    text-align: center;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at top, rgba(255,90,31,0.06), transparent 60%);
+    pointer-events: none;
+  }
+  .wrap { max-width: 560px; position: relative; z-index: 1; }
+  .kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--accent-warn);
+    margin-bottom: 32px;
+  }
+  h1 {
+    font-weight: 300;
+    font-size: clamp(48px, 10vw, 88px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 28px;
+  }
+  h1 em {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--accent);
+  }
+  p {
+    font-family: -apple-system, 'Manrope', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+  }
+  .btn {
+    display: inline-block;
+    margin-top: 32px;
+    padding: 16px 28px;
+    background: var(--accent);
+    color: var(--bg);
+    text-decoration: none;
+    border-radius: 100px;
+    border: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(212,255,58,0.3); }
+  .stamp {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-top: 48px;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="kicker">◦ Aucune connexion</div>
+    <h1>Mode <em>hors-ligne</em>.</h1>
+    <p>Pas de réseau pour le moment. Ton protocole reste accessible dès que tu as chargé la page au moins une fois.</p>
+    <p>Vérifie ta connexion, puis réessaie.</p>
+    <button class="btn" onclick="window.location.reload()">Réessayer</button>
+    <div class="stamp">Protocole Hebdomadaire · Sèche &amp; Performance</div>
+  </div>
+  <script>
+    window.addEventListener('online', () => window.location.reload());
+  </script>
+</body>
+</html>

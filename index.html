@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Protocole Hebdomadaire · Sèche & Performance</title>
+<meta name="description" content="Protocole nutritionnel hebdomadaire halal — sèche & performance. Foot, muscu, match. Plan calé sur emploi du temps réel.">
+
+<!-- PWA -->
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#0e0e0c">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Programme">
+<meta name="application-name" content="Programme">
+
+<!-- Icons -->
+<link rel="icon" type="image/svg+xml" href="./icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,400&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e0c;
+    --bg-card: #17171410;
+    --bg-elev: #1f1f1c;
+    --ink: #f4efe4;
+    --ink-soft: #a8a299;
+    --ink-muted: #6e6860;
+    --line: #2a2a27;
+    --line-soft: #1f1f1c;
+    --accent-train: #d4ff3a;
+    --accent-match: #ff5a1f;
+    --accent-fast: #8aa4b8;
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Manrope', -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 400;
+    line-height: 1.55;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at top, rgba(212,255,58,0.05), transparent 50%),
+                radial-gradient(ellipse at bottom right, rgba(255,90,31,0.04), transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 1; }
+
+  /* Hero */
+  .hero { padding: 100px 0 70px; border-bottom: 1px solid var(--line); }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--accent-train);
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(48px, 8vw, 104px);
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+    margin-bottom: 32px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--accent-train);
+  }
+  .hero-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 24px 40px;
+    margin-top: 48px;
+    padding-top: 36px;
+    border-top: 1px solid var(--line);
+  }
+  .meta-item .label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+  }
+  .meta-item .value {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .meta-item .value small {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+    font-weight: 400;
+    margin-left: 4px;
+  }
+
+  /* Sticky nav */
+  .daynav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(14,14,12,0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .daynav-inner {
+    display: flex;
+    gap: 2px;
+    overflow-x: auto;
+    padding: 14px 0;
+    scrollbar-width: none;
+  }
+  .daynav-inner::-webkit-scrollbar { display: none; }
+  .daynav a {
+    flex: 1;
+    min-width: 110px;
+    text-align: center;
+    padding: 10px 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .daynav a:hover { color: var(--ink); background: var(--bg-elev); }
+  .daynav a .dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .daynav a .d-train { background: var(--accent-train); }
+  .daynav a .d-match { background: var(--accent-match); }
+  .daynav a .d-fast { background: var(--accent-fast); }
+  .daynav a span.daynum {
+    display: block;
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    margin-top: 2px;
+    color: var(--ink);
+  }
+
+  /* Day section */
+  .day {
+    padding: 80px 0 60px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .day-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: end;
+    margin-bottom: 60px;
+  }
+  .day-title {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(56px, 9vw, 120px);
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+  }
+  .day-title em {
+    font-style: italic;
+    font-weight: 500;
+  }
+  .day-number {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .day-training {
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .day-training .chip {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 100px;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    margin-top: 8px;
+  }
+  .day-training .chip.train { border-color: var(--accent-train); color: var(--accent-train); }
+  .day-training .chip.match { border-color: var(--accent-match); color: var(--accent-match); }
+  .day-training .chip.fast { border-color: var(--accent-fast); color: var(--accent-fast); }
+
+  /* Day banner / note */
+  .day-note {
+    background: var(--bg-elev);
+    border-left: 3px solid var(--accent-train);
+    padding: 20px 24px;
+    margin-bottom: 48px;
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+  }
+  .day-note strong { color: var(--ink); font-weight: 600; }
+  .day-note.match { border-left-color: var(--accent-match); }
+  .day-note.fast { border-left-color: var(--accent-fast); }
+
+  /* Meals */
+  .meals {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .meal {
+    display: grid;
+    grid-template-columns: 140px 1fr 200px;
+    gap: 40px;
+    padding: 32px 0;
+    border-top: 1px solid var(--line);
+    align-items: start;
+  }
+  .meal:last-of-type { border-bottom: 1px solid var(--line); }
+  .meal-time {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .meal-time .hour {
+    display: block;
+    font-family: var(--serif);
+    font-size: 38px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-top: 4px;
+    line-height: 1;
+  }
+  .meal-body {
+    min-width: 0;
+  }
+  .meal-title {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    margin-bottom: 4px;
+    line-height: 1.15;
+  }
+  .meal-sub {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 14px;
+  }
+  .meal-ing {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+  .meal-ing li {
+    list-style: none;
+    padding-left: 18px;
+    position: relative;
+    margin-bottom: 2px;
+  }
+  .meal-ing li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--accent-train);
+  }
+  .meal-ing .how {
+    display: block;
+    margin-top: 10px;
+    font-style: italic;
+    color: var(--ink-muted);
+    font-size: 13px;
+    padding-left: 0;
+  }
+  .meal-ing .how::before { content: none; }
+  .meal-macros {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 14px;
+    padding: 18px 20px;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  .meal-macros .m {
+    text-align: left;
+  }
+  .meal-macros .m .lbl {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .meal-macros .m .val {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+  .meal-macros .m .val small {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+    font-weight: 400;
+    margin-left: 2px;
+  }
+  .meal-macros .m.kcal { grid-column: span 2; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 4px; }
+  .meal-macros .m.kcal .val { color: var(--accent-train); font-size: 28px; }
+  .fast .meal-macros .m.kcal .val { color: var(--accent-fast); }
+
+  /* Hydration bar per day */
+  .hydra {
+    margin-top: 36px;
+    padding: 20px 24px;
+    background: linear-gradient(135deg, rgba(138,164,184,0.08), rgba(138,164,184,0.02));
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 20px;
+    align-items: center;
+  }
+  .hydra-ico {
+    font-family: var(--serif);
+    font-size: 34px;
+    font-style: italic;
+    color: var(--accent-fast);
+    line-height: 1;
+  }
+  .hydra-txt {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+  .hydra-txt strong { color: var(--ink); font-weight: 600; }
+  .hydra-vol {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent-fast);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  /* Daily total bar */
+  .day-total {
+    margin-top: 40px;
+    padding: 28px 32px;
+    background: var(--bg-elev);
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1.5fr repeat(4, 1fr);
+    gap: 30px;
+    align-items: center;
+  }
+  .day-total .tt-lbl {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .day-total .tt-lbl strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    text-transform: none;
+    margin-top: 4px;
+  }
+  .day-total .tt {
+    text-align: center;
+  }
+  .day-total .tt .n {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 500;
+    display: block;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .day-total .tt .u {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-top: 6px;
+  }
+  .day-total .tt.kcal .n { color: var(--accent-train); }
+  .match .day-total .tt.kcal .n { color: var(--accent-match); }
+  .fast .day-total .tt.kcal .n { color: var(--accent-fast); }
+
+  /* Weekly summary */
+  .weekly-summary {
+    padding: 100px 0;
+    background: linear-gradient(180deg, transparent, rgba(212,255,58,0.03));
+  }
+  .weekly-summary h2 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(40px, 6vw, 72px);
+    letter-spacing: -0.025em;
+    margin-bottom: 50px;
+    line-height: 1;
+  }
+  .weekly-summary h2 em { font-style: italic; font-weight: 500; color: var(--accent-train); }
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    margin-bottom: 60px;
+  }
+  .wd {
+    padding: 20px 14px;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .wd::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .wd.train::before { background: var(--accent-train); }
+  .wd.match::before { background: var(--accent-match); }
+  .wd.fast::before { background: var(--accent-fast); }
+  .wd .d-abbr {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+  }
+  .wd .d-act {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 14px;
+    letter-spacing: -0.01em;
+  }
+  .wd .d-kcal {
+    font-family: var(--mono);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .wd .d-p {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  .week-totals {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px 60px;
+    padding: 40px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .week-totals .wt .lbl {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+  }
+  .week-totals .wt .val {
+    font-family: var(--serif);
+    font-size: 44px;
+    font-weight: 300;
+    letter-spacing: -0.025em;
+    line-height: 1;
+  }
+  .week-totals .wt .val em { font-style: italic; color: var(--accent-train); font-weight: 500; }
+  .week-totals .wt .sub {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+
+  /* Rules */
+  .rules {
+    padding: 80px 0;
+    border-top: 1px solid var(--line);
+  }
+  .rules h2 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(36px, 5vw, 56px);
+    letter-spacing: -0.025em;
+    margin-bottom: 50px;
+  }
+  .rules h2 em { font-style: italic; font-weight: 500; }
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+  }
+  .rule {
+    padding: 28px;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    position: relative;
+  }
+  .rule-num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 40px;
+    font-weight: 300;
+    color: var(--accent-train);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .rule h3 {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+  .rule p {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  /* Footer */
+  footer {
+    padding: 60px 0 80px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+  }
+  footer .sig {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 22px;
+    color: var(--ink-soft);
+    font-weight: 300;
+    letter-spacing: -0.01em;
+  }
+  footer .stamp {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-top: 20px;
+  }
+
+  /* Install prompt (PWA) */
+  .install-btn {
+    position: fixed;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    right: 20px;
+    z-index: 100;
+    padding: 14px 22px;
+    background: var(--accent-train);
+    color: var(--bg);
+    border: none;
+    border-radius: 100px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(212,255,58,0.25);
+    transform: translateY(120%);
+    opacity: 0;
+    transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+  .install-btn.visible { transform: translateY(0); opacity: 1; }
+  .install-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(212,255,58,0.35); }
+
+  /* Offline badge */
+  .offline-badge {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-120%);
+    z-index: 100;
+    padding: 10px 18px;
+    background: var(--bg-elev);
+    border: 1px solid var(--accent-match);
+    color: var(--accent-match);
+    border-radius: 100px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+  .offline-badge.visible { transform: translateX(-50%) translateY(0); }
+
+  /* Responsive */
+  @media (max-width: 880px) {
+    .meal { grid-template-columns: 1fr; gap: 16px; }
+    .meal-macros { grid-template-columns: repeat(4, 1fr); }
+    .meal-macros .m.kcal { grid-column: span 4; }
+    .day-header { grid-template-columns: 1fr; }
+    .day-training { text-align: left; }
+    .day-total { grid-template-columns: 1fr 1fr; gap: 20px; }
+    .day-total .tt-lbl { grid-column: span 2; }
+    .week-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero { padding: 60px 0 40px; }
+    .day { padding: 50px 0 40px; }
+  }
+  @media (display-mode: standalone) {
+    .install-btn { display: none; }
+  }
+  @media print {
+    body { background: white; color: black; }
+    .daynav, .install-btn, .offline-badge { display: none; }
+    .day { page-break-after: always; border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Protocole Hebdomadaire · Semaine Type · Halal</div>
+    <h1>Sèche &<br><em>Performance</em>.</h1>
+    <p style="max-width: 620px; color: var(--ink-soft); font-size: 17px; line-height: 1.65;">
+      Plan nutritionnel réparti sur 7 jours, calé sur ton emploi du temps réel :
+      jeûne sunnah le lundi (suhoor avant 5h45 / iftar à 21h), foot mardi-jeudi, muscu mercredi-vendredi-samedi, match le dimanche.
+      Alimentation halal, objectif : abdos visibles sans sacrifier tes performances.
+    </p>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <div class="label">Profil</div>
+        <div class="value">88<small>kg</small> · 1,88<small>m</small></div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Masse grasse</div>
+        <div class="value">15<small>%</small></div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Volume hebdo</div>
+        <div class="value">6<small>séances</small></div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Cible protéines</div>
+        <div class="value">170<small>g / jour d'entraînement</small></div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Moyenne kcal</div>
+        <div class="value">2399<small>kcal</small></div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Horizon</div>
+        <div class="value">8<small>semaines</small></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- STICKY NAV -->
+<nav class="daynav">
+  <div class="wrap">
+    <div class="daynav-inner">
+      <a href="#lundi"><span class="dot d-fast"></span>Lun<span class="daynum">Jeûne</span></a>
+      <a href="#mardi"><span class="dot d-train"></span>Mar<span class="daynum">Foot</span></a>
+      <a href="#mercredi"><span class="dot d-train"></span>Mer<span class="daynum">Muscu</span></a>
+      <a href="#jeudi"><span class="dot d-train"></span>Jeu<span class="daynum">Foot</span></a>
+      <a href="#vendredi"><span class="dot d-train"></span>Ven<span class="daynum">Muscu</span></a>
+      <a href="#samedi"><span class="dot d-train"></span>Sam<span class="daynum">Muscu</span></a>
+      <a href="#dimanche"><span class="dot d-match"></span>Dim<span class="daynum">Match</span></a>
+    </div>
+  </div>
+</nav>
+
+<!-- LUNDI -->
+<section class="day fast" id="lundi">
+  <div class="wrap">
+    <div class="day-header">
+      <div>
+        <div class="day-number">Jour 01 / 07</div>
+        <div class="day-title"><em>Lundi</em></div>
+      </div>
+      <div class="day-training">
+        Jour de jeûne (sunnah)<br>
+        <div class="chip fast">◦ De 5h45 à 21h · Repos total</div>
+      </div>
+    </div>
+
+    <div class="day-note fast">
+      <strong>Jeûne sunnah du lundi</strong> — Deux fenêtres d'alimentation : suhoor copieux avant 5h45 et iftar à 21h.
+      Rien (nourriture ni boisson) entre les deux. Journée de récupération post-match : pas d'entraînement,
+      digestion au repos la majorité de la journée.
+      <br><br>
+      <strong>Stratégie nutritionnelle :</strong> charger en hydratation, protéines, glucides lents et bons lipides au suhoor pour tenir 15h,
+      rompre doucement le jeûne au iftar avec des dattes puis un repas complet.
+    </div>
+
+    <div class="meals">
+
+      <div class="meal">
+        <div class="meal-time">04h30-05h45<span class="hour">Suhoor</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Repas d'avant l'aube — copieux &amp; hydratant</div>
+          <div class="meal-sub">Carburant pour 15h · digestion lente</div>
+          <ul class="meal-ing">
+            <li><strong>Porridge satiété :</strong> 80 g de flocons d'avoine + 300 ml de lait demi-écrémé + 1 c.à.s de graines de chia + cannelle + 1 c.à.c de miel</li>
+            <li><strong>Protéines denses :</strong> 3 œufs brouillés + ½ avocat écrasé sur 1 tranche de pain complet</li>
+            <li><strong>Laitage protéiné :</strong> 250 g de fromage blanc 0 % ou skyr + 1 banane + 25 g d'amandes</li>
+            <li><strong>Fruits hydratants :</strong> 150 g de fruits frais (fraises, poire, raisin, pastèque)</li>
+            <li><strong>Hydratation :</strong> 1 L d'eau en sirotant + jus d'½ citron (pas de sel, ça crée de la soif)</li>
+            <span class="how">Index glycémique bas = énergie stable. Évite aliments salés/épicés/frits et café (diurétique) qui déshydratent pendant la journée.</span>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">1000<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">65<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">110<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">38<small>g</small></span></div>
+        </div>
+      </div>
+
+      <div class="meal">
+        <div class="meal-time">5h45 → 21h<span class="hour">Imsak</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Fenêtre de jeûne — aucune prise</div>
+          <div class="meal-sub">15 heures · ni nourriture ni boisson</div>
+          <ul class="meal-ing">
+            <li>Jour de repos total — pas d'entraînement programmé</li>
+            <li>Activités calmes : travail, lecture, marche légère si besoin</li>
+            <li>Éviter les fortes chaleurs et l'activité physique intense</li>
+            <li>Sommeil/sieste possible en milieu de journée pour préserver l'énergie</li>
+            <span class="how">Cette journée de repos complet soutient ta récupération hebdomadaire et l'équilibre hormonal. Ton corps te remercie après la cadence du week-end.</span>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">0<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">0<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">0<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">0<small>g</small></span></div>
+        </div>
+      </div>
+
+      <div class="meal">
+        <div class="meal-time">21h — 22h30<span class="hour">Iftar</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Rupture du jeûne — réhydratation &amp; repas complet</div>
+          <div class="meal-sub">Dattes → soupe → plat principal → dessert</div>
+          <ul class="meal-ing">
+            <li><strong>Ouverture (21h) :</strong> 3 dattes Medjool + 1 grand verre d'eau à température ambiante</li>
+            <li><strong>Entrée :</strong> chorba maison ou soupe de lentilles (250 ml) — réhydrate en douceur et prépare l'estomac</li>
+            <li><strong>Plat :</strong> 160 g de poulet halal grillé (ou bœuf halal, ou poisson) + 80 g de riz basmati / quinoa cru cuit + légumes rôtis (courgettes, poivrons, oignons)</li>
+            <li><strong>Dessert :</strong> 200 g de skyr + 100 g de fruits frais + 1 c.à.c de miel</li>
+            <li><strong>Hydratation :</strong> 1,5 L d'eau en plusieurs prises + tisane (verveine, camomille) avant le coucher</li>
+            <span class="how">Commence par les dattes pour relancer la glycémie en douceur. Mange lentement, mastique bien — ton estomac est contracté après 15h sans nourriture.</span>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">1000<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">65<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">115<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">28<small>g</small></span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="hydra">
+      <div class="hydra-ico">H₂O</div>
+      <div class="hydra-txt">
+        <strong>Hydratation concentrée sur les 2 fenêtres.</strong> Vise 1 L au suhoor et 1,5 L au iftar/soirée.
+        Privilégie fruits riches en eau (pastèque, concombre, fraises), lait, yaourt. Évite café/thé au suhoor (diurétiques).
+      </div>
+      <div class="hydra-vol">2,5 L</div>
+    </div>
+
+    <div class="day-total">
+      <div class="tt-lbl">Bilan journalier<strong>Jeûne sunnah</strong></div>
+      <div class="tt kcal"><span class="n">2000</span><div class="u">kcal</div></div>
+      <div class="tt"><span class="n">130</span><div class="u">g Prot.</div></div>
+      <div class="tt"><span class="n">225</span><div class="u">g Gluc.</div></div>
+      <div class="tt"><span class="n">66</span><div class="u">g Lip.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARDI -->
+<section class="day" id="mardi">
+  <div class="wrap">
+    <div class="day-header">
+      <div>
+        <div class="day-number">Jour 02 / 07</div>
+        <div class="day-title"><em>Mardi</em></div>
+      </div>
+      <div class="day-training">
+        Entraînement foot (club)<br>
+        <div class="chip train">⚽ 19h15-21h00 · Explosif + cardio</div>
+      </div>
+    </div>
+
+    <div class="day-note">
+      <strong>Rupture du jeûne au petit-déjeuner.</strong> Démarre doucement avec le porridge — pas de repas énorme d'un coup.
+      Journée à charge glucidique élevée autour de l'entraînement foot. Shake récup dans les 30 min après la séance.
+    </div>
+
+    <div class="meals">
+
+      <div class="meal">
+        <div class="meal-time">07h30 — Rupture<span class="hour">1/5</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Porridge protéiné banane-cacahuète</div>
+          <div class="meal-sub">Rupture du jeûne · Carburant lent</div>
+          <ul class="meal-ing">
+            <li>70 g de flocons d'avoine</li>
+            <li>250 ml de lait demi-écrémé</li>
+            <li>20 g de whey vanille (hors feu, halal certifiée)</li>
+            <li>1 banane en rondelles</li>
+            <li>1 c.à.c de beurre de cacahuète nature, cannelle</li>
+            <span class="how">Chauffer flocons + lait 4-5 min à feu doux, retirer du feu, incorporer la whey une fois tiède.</span>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">550<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">38<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">65<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">15<small>g</small></span></div>
+        </div>
+      </div>
+
+      <div class="meal">
+        <div class="meal-time">12h30 — Déjeuner<span class="hour">2/5</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Poulet-riz-brocolis façon teppanyaki</div>
+          <div class="meal-sub">Classique indémodable · Efficace</div>
+          <ul class="meal-ing">
+            <li>150 g de poulet halal (poids cru) mariné citron-ail-thym</li>
+            <li>80 g de riz basmati cru</li>
+            <li>300 g de brocolis vapeur + haricots verts</li>
+            <li>1 c.à.s d'huile d'olive, sauce soja, gingembre râpé</li>
+            <li>Graines de sésame en finition</li>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">650<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">50<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">80<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">14<small>g</small></span></div>
+        </div>
+      </div>
+
+      <div class="meal">
+        <div class="meal-time">17h45 — Pré-foot<span class="hour">3/5</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Tartine miel & banane</div>
+          <div class="meal-sub">Glucides rapides · 1h30 avant l'effort</div>
+          <ul class="meal-ing">
+            <li>1 tranche de pain complet toasté + 1 c.à.s de miel</li>
+            <li>1 banane</li>
+            <li>Café noir (optionnel, boost caféine)</li>
+            <span class="how">Éviter fibres et lipides à ce moment : on veut de l'énergie disponible rapidement, sans charger la digestion.</span>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">250<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">5<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">55<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">2<small>g</small></span></div>
+        </div>
+      </div>
+
+      <div class="meal">
+        <div class="meal-time">21h15 — Post-foot<span class="hour">4/5</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Shake récup "muscle fuel"</div>
+          <div class="meal-sub">Fenêtre métabolique · À boire dans les 30 min</div>
+          <ul class="meal-ing">
+            <li>30 g de whey vanille halal</li>
+            <li>1 banane</li>
+            <li>250 ml de lait demi-écrémé</li>
+            <li>3-5 g de créatine monohydrate</li>
+            <li>1 c.à.c de miel, glaçons</li>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">340<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">35<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">45<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">4<small>g</small></span></div>
+        </div>
+      </div>
+
+      <div class="meal">
+        <div class="meal-time">22h — Dîner<span class="hour">5/5</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Saumon glacé au miel & patate douce</div>
+          <div class="meal-sub">Recharge glycogène · Sommeil optimisé</div>
+          <ul class="meal-ing">
+            <li>150 g de saumon (pavé ou filet)</li>
+            <li>250 g de patate douce rôtie au four</li>
+            <li>Épinards sautés à l'ail</li>
+            <li>Glaçage : sauce soja + miel + gingembre + ail + vinaigre de riz</li>
+            <span class="how">Le saumon apporte oméga-3 anti-inflammatoires, parfait après entraînement intense.</span>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">620<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">42<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">70<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">22<small>g</small></span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="hydra">
+      <div class="hydra-ico">H₂O</div>
+      <div class="hydra-txt">
+        <strong>Boisson isotonique maison</strong> pendant l'entraînement (1 L eau + 30 g sucre + 1 g sel + jus citron).
+        Réhydratation immédiate après : eau + pincée de sel + citron.
+      </div>
+      <div class="hydra-vol">3,5 L</div>
+    </div>
+
+    <div class="day-total">
+      <div class="tt-lbl">Bilan journalier<strong>Jour foot</strong></div>
+      <div class="tt kcal"><span class="n">2410</span><div class="u">kcal</div></div>
+      <div class="tt"><span class="n">170</span><div class="u">g Prot.</div></div>
+      <div class="tt"><span class="n">315</span><div class="u">g Gluc.</div></div>
+      <div class="tt"><span class="n">57</span><div class="u">g Lip.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MERCREDI -->
+<section class="day" id="mercredi">
+  <div class="wrap">
+    <div class="day-header">
+      <div>
+        <div class="day-number">Jour 03 / 07</div>
+        <div class="day-title"><em>Mercredi</em></div>
+      </div>
+      <div class="day-training">
+        Séance musculation<br>
+        <div class="chip train">🏋 Haut du corps · 18h-19h30</div>
+      </div>
+    </div>
+
+    <div class="day-note">
+      Jour muscu haut du corps (pecs/dos/bras/épaules). Priorité aux <strong>protéines + glucides</strong> autour de la séance.
+      Repas principal 3h avant, collation 1h avant, shake + repas après.
+    </div>
+
+    <div class="meals">
+
+      <div class="meal">
+        <div class="meal-time">07h30 — Petit-déj<span class="hour">1/5</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Œufs brouillés saumon fumé-avocat</div>
+          <div class="meal-sub">Protéines + bons lipides</div>
+          <ul class="meal-ing">
+            <li>3 œufs entiers + 2 blancs brouillés</li>
+            <li>60 g de saumon fumé</li>
+            <li>½ avocat écrasé sur 1 tranche de pain complet</li>
+            <li>Ciboulette, poivre, piment d'Espelette</li>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">560<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">42<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">30<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">28<small>g</small></span></div>
+        </div>
+      </div>
+
+      <div class="meal">
+        <div class="meal-time">12h30 — Déjeuner<span class="hour">2/5</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Poke bowl saumon & riz vinaigré</div>
+          <div class="meal-sub">Frais · Rapide · Complet</div>
+          <ul class="meal-ing">
+            <li>130 g de saumon cru qualité sushi en cubes</li>
+            <li>150 g de riz basmati cuit (assaisonné vinaigre de riz)</li>
+            <li>Edamames, concombre, carotte râpée, chou rouge, ¼ avocat</li>
+            <li>Sauce : soja + sésame + citron vert + gingembre</li>
+            <li>Graines de sésame, algues nori émiettées</li>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">680<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">45<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">75<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">22<small>g</small></span></div>
+        </div>
+      </div>
+
+      <div class="meal">
+        <div class="meal-time">17h — Pré-muscu<span class="hour">3/5</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Rice cakes beurre de cacahuète</div>
+          <div class="meal-sub">Énergie disponible · 1h avant</div>
+          <ul class="meal-ing">
+            <li>3 galettes de riz complet</li>
+            <li>2 c.à.c de beurre de cacahuète nature</li>
+            <li>1 banane en rondelles</li>
+            <li>Cannelle, pépites de cacao cru</li>
+            <li>Café noir ou préworkout maison (voir hydratation)</li>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">320<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">12<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">40<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">14<small>g</small></span></div>
+        </div>
+      </div>
+
+      <div class="meal">
+        <div class="meal-time">19h45 — Post-muscu<span class="hour">4/5</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Shake récup créatine</div>
+          <div class="meal-sub">Fenêtre anabolique</div>
+          <ul class="meal-ing">
+            <li>30 g de whey halal</li>
+            <li>200 ml de lait</li>
+            <li>1 banane + 30 g de flocons d'avoine mixés</li>
+            <li>5 g de créatine</li>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">380<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">35<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">50<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">5<small>g</small></span></div>
+        </div>
+      </div>
+
+      <div class="meal">
+        <div class="meal-time">20h30 — Dîner<span class="hour">5/5</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Escalope de dinde & quinoa aux légumes</div>
+          <div class="meal-sub">Reconstruction musculaire</div>
+          <ul class="meal-ing">
+            <li>150 g d'escalope de dinde halal grillée (paprika fumé + ail)</li>
+            <li>70 g de quinoa cru cuit</li>
+            <li>Poêlée : courgettes, poivrons, oignons rouges</li>
+            <li>Filet d'huile d'olive, persil frais</li>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">590<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">50<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">60<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">14<small>g</small></span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="hydra">
+      <div class="hydra-ico">H₂O</div>
+      <div class="hydra-txt">
+        <strong>Café pré-workout boosté</strong> 30 min avant la séance : 1 expresso + 300 ml d'eau + pincée de sel.
+        Eau pure pendant la séance, environ 500 ml.
+      </div>
+      <div class="hydra-vol">3,0 L</div>
+    </div>
+
+    <div class="day-total">
+      <div class="tt-lbl">Bilan journalier<strong>Jour muscu</strong></div>
+      <div class="tt kcal"><span class="n">2530</span><div class="u">kcal</div></div>
+      <div class="tt"><span class="n">184</span><div class="u">g Prot.</div></div>
+      <div class="tt"><span class="n">255</span><div class="u">g Gluc.</div></div>
+      <div class="tt"><span class="n">83</span><div class="u">g Lip.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- JEUDI -->
+<section class="day" id="jeudi">
+  <div class="wrap">
+    <div class="day-header">
+      <div>
+        <div class="day-number">Jour 04 / 07</div>
+        <div class="day-title"><em>Jeudi</em></div>
+      </div>
+      <div class="day-training">
+        Entraînement foot (club)<br>
+        <div class="chip train">⚽ 19h15-21h00 · Tactique + physique</div>
+      </div>
+    </div>
+
+    <div class="day-note">
+      Deuxième jour de foot de la semaine. Mêmes principes que mardi : <strong>glucides prioritaires</strong>, hydratation renforcée.
+      Varie les sources pour ne pas te lasser : ici bœuf halal, thon, fromage blanc.
+    </div>
+
+    <div class="meals">
+
+      <div class="meal">
+        <div class="meal-time">07h30 — Petit-déj<span class="hour">1/5</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Pancakes banane-flocons</div>
+          <div class="meal-sub">Réconfortant · Complet</div>
+          <ul class="meal-ing">
+            <li>60 g de flocons d'avoine mixés</li>
+            <li>2 œufs + 100 g de fromage blanc 0 %</li>
+            <li>1 banane écrasée + 1 c.à.c de levure chimique</li>
+            <li>Topping : 100 g de fruits rouges + 1 c.à.c de miel</li>
+            <span class="how">Mixer pâte, cuire à la poêle anti-adhésive 2 min par face à feu moyen. 4 pancakes.</span>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">520<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">34<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">68<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">12<small>g</small></span></div>
+        </div>
+      </div>
+
+      <div class="meal">
+        <div class="meal-time">12h30 — Déjeuner<span class="hour">2/5</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Wok de bœuf aux nouilles & légumes</div>
+          <div class="meal-sub">Asiatique · Rapide · Glucides généreux</div>
+          <ul class="meal-ing">
+            <li>150 g de bœuf halal (bavette ou filet) en lamelles</li>
+            <li>80 g de nouilles de riz cuites</li>
+            <li>Poivrons, brocolis, pois mange-tout, oignon rouge</li>
+            <li>Sauce : soja + miel + ail + gingembre + sriracha</li>
+            <li>1 c.à.c d'huile de sésame, coriandre</li>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">650<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">48<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">72<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">18<small>g</small></span></div>
+        </div>
+      </div>
+
+      <div class="meal">
+        <div class="meal-time">17h45 — Pré-foot<span class="hour">3/5</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Compote & barre d'avoine</div>
+          <div class="meal-sub">Digestion facile · 1h30 avant</div>
+          <ul class="meal-ing">
+            <li>1 compote pomme sans sucre ajouté</li>
+            <li>1 tranche de pain d'épices OU 40 g de flocons avec lait</li>
+            <li>1 carré de chocolat noir 70 %</li>
+            <li>Eau + pincée de sel</li>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">230<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">5<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">50<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">3<small>g</small></span></div>
+        </div>
+      </div>
+
+      <div class="meal">
+        <div class="meal-time">21h15 — Post-foot<span class="hour">4/5</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Smoothie récup mangue-whey</div>
+          <div class="meal-sub">Recharge glycogène · 30 min max</div>
+          <ul class="meal-ing">
+            <li>30 g de whey vanille ou fruits (halal)</li>
+            <li>200 g de mangue congelée</li>
+            <li>1 banane + 200 ml lait</li>
+            <li>5 g de créatine, jus de citron vert</li>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">390<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">35<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">55<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">4<small>g</small></span></div>
+        </div>
+      </div>
+
+      <div class="meal">
+        <div class="meal-time">22h — Dîner<span class="hour">5/5</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Pâtes thon-tomates & parmesan</div>
+          <div class="meal-sub">Méditerranéen · Carb-up soir</div>
+          <ul class="meal-ing">
+            <li>90 g de pâtes complètes crues</li>
+            <li>140 g de thon au naturel (grande boîte)</li>
+            <li>200 g de sauce tomate maison (oignon, ail, basilic)</li>
+            <li>Câpres, olives noires, 20 g de parmesan râpé</li>
+            <li>Salade verte + filet huile d'olive en entrée</li>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">640<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">45<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">88<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">12<small>g</small></span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="hydra">
+      <div class="hydra-ico">H₂O</div>
+      <div class="hydra-txt">
+        <strong>Isotonique pendant l'entraînement</strong>, puis eau + sel après. Ajoute 300 mg de magnésium le soir pour la récup
+        (deux séances foot rapprochées).
+      </div>
+      <div class="hydra-vol">3,5 L</div>
+    </div>
+
+    <div class="day-total">
+      <div class="tt-lbl">Bilan journalier<strong>Jour foot</strong></div>
+      <div class="tt kcal"><span class="n">2430</span><div class="u">kcal</div></div>
+      <div class="tt"><span class="n">167</span><div class="u">g Prot.</div></div>
+      <div class="tt"><span class="n">333</span><div class="u">g Gluc.</div></div>
+      <div class="tt"><span class="n">49</span><div class="u">g Lip.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VENDREDI -->
+<section class="day" id="vendredi">
+  <div class="wrap">
+    <div class="day-header">
+      <div>
+        <div class="day-number">Jour 05 / 07</div>
+        <div class="day-title"><em>Vendredi</em></div>
+      </div>
+      <div class="day-training">
+        Séance musculation<br>
+        <div class="chip train">🏋 Bas du corps · 18h-19h30</div>
+      </div>
+    </div>
+
+    <div class="day-note">
+      Focus <strong>bas du corps</strong> (squats, soulevés, fentes). Séance très demandeuse en énergie.
+      Repas du midi costaud en glucides pour disposer de glycogène en soirée.
+    </div>
+
+    <div class="meals">
+
+      <div class="meal">
+        <div class="meal-time">07h30 — Petit-déj<span class="hour">1/5</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Omelette musclée & pain complet</div>
+          <div class="meal-sub">Protéines denses · Démarrage</div>
+          <ul class="meal-ing">
+            <li>4 œufs entiers brouillés</li>
+            <li>60 g de viande hachée de bœuf halal 5 % ou dinde hachée halal</li>
+            <li>Poignée d'épinards frais + 30 g de feta</li>
+            <li>1 tranche de pain complet + ½ avocat</li>
+            <li>Piment d'Espelette, ciboulette</li>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">560<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">40<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">28<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">30<small>g</small></span></div>
+        </div>
+      </div>
+
+      <div class="meal">
+        <div class="meal-time">12h30 — Déjeuner<span class="hour">2/5</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Curry poulet & patate douce au lait de coco</div>
+          <div class="meal-sub">Oriental · Glucides lents</div>
+          <ul class="meal-ing">
+            <li>150 g de poulet halal en cubes</li>
+            <li>250 g de patate douce en dés</li>
+            <li>150 ml de lait de coco allégé</li>
+            <li>Pâte de curry rouge, épinards, oignon, gingembre</li>
+            <li>60 g de riz basmati cru cuit, coriandre fraîche</li>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">680<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">45<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">75<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">20<small>g</small></span></div>
+        </div>
+      </div>
+
+      <div class="meal">
+        <div class="meal-time">17h — Pré-muscu<span class="hour">3/5</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Mug cake protéiné chocolat</div>
+          <div class="meal-sub">90 sec au micro-ondes · Rapide</div>
+          <ul class="meal-ing">
+            <li>30 g de whey chocolat halal</li>
+            <li>20 g de flocons d'avoine mixés</li>
+            <li>1 œuf + 50 ml de lait</li>
+            <li>1 c.à.c de cacao non sucré + 1 c.à.c de levure</li>
+            <li>1 c.à.c de miel, pépites de chocolat noir</li>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">300<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">28<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">30<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">8<small>g</small></span></div>
+        </div>
+      </div>
+
+      <div class="meal">
+        <div class="meal-time">19h45 — Post-muscu<span class="hour">4/5</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Shake fraise-banane express</div>
+          <div class="meal-sub">Fenêtre anabolique</div>
+          <ul class="meal-ing">
+            <li>30 g de whey fraise ou vanille halal</li>
+            <li>200 ml de lait + 100 g de fraises</li>
+            <li>½ banane + 5 g de créatine</li>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">280<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">32<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">35<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">3<small>g</small></span></div>
+        </div>
+      </div>
+
+      <div class="meal">
+        <div class="meal-time">20h30 — Dîner<span class="hour">5/5</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Steak haché halal 5 % & pommes rissolées</div>
+          <div class="meal-sub">Brutal · Efficace · Récupération</div>
+          <ul class="meal-ing">
+            <li>180 g de steak haché halal 5 % à la plancha</li>
+            <li>250 g de haricots verts à l'ail</li>
+            <li>200 g de pommes de terre en cubes rôties au four (1 c.à.s huile olive + thym)</li>
+            <li>Moutarde à l'ancienne en accompagnement</li>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">580<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">48<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">52<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">18<small>g</small></span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="hydra">
+      <div class="hydra-ico">H₂O</div>
+      <div class="hydra-txt">
+        <strong>Jour de squats et soulevés</strong> — besoin en sodium accru. Ajoute volontairement du sel à tes repas
+        et sirote de l'eau + électrolytes pendant la séance.
+      </div>
+      <div class="hydra-vol">3,2 L</div>
+    </div>
+
+    <div class="day-total">
+      <div class="tt-lbl">Bilan journalier<strong>Jour muscu</strong></div>
+      <div class="tt kcal"><span class="n">2400</span><div class="u">kcal</div></div>
+      <div class="tt"><span class="n">193</span><div class="u">g Prot.</div></div>
+      <div class="tt"><span class="n">220</span><div class="u">g Gluc.</div></div>
+      <div class="tt"><span class="n">79</span><div class="u">g Lip.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SAMEDI -->
+<section class="day" id="samedi">
+  <div class="wrap">
+    <div class="day-header">
+      <div>
+        <div class="day-number">Jour 06 / 07</div>
+        <div class="day-title"><em>Samedi</em></div>
+      </div>
+      <div class="day-training">
+        Séance musculation<br>
+        <div class="chip train">🏋 Full body léger · 10h-11h30</div>
+      </div>
+    </div>
+
+    <div class="day-note">
+      Séance matinale plus légère (vu le match dimanche) : <strong>full body orienté maintien</strong>, pas d'échec musculaire.
+      Journée modérée en glucides pour préparer la charge du dimanche.
+    </div>
+
+    <div class="meals">
+
+      <div class="meal">
+        <div class="meal-time">08h — Petit-déj<span class="hour">1/5</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Overnight oats fruits rouges</div>
+          <div class="meal-sub">Préparé la veille · Prêt en 1 min</div>
+          <ul class="meal-ing">
+            <li>60 g de flocons d'avoine</li>
+            <li>200 ml de lait + 150 g de fromage blanc 0 %</li>
+            <li>20 g de whey vanille halal</li>
+            <li>1 c.à.s de graines de chia</li>
+            <li>100 g de fruits rouges + miel</li>
+            <span class="how">Préparer le vendredi soir dans un bocal, laisser reposer au frigo toute la nuit.</span>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">510<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">36<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">58<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">14<small>g</small></span></div>
+        </div>
+      </div>
+
+      <div class="meal">
+        <div class="meal-time">11h45 — Post-muscu<span class="hour">2/5</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Shake + fruits</div>
+          <div class="meal-sub">Transition vers le déjeuner</div>
+          <ul class="meal-ing">
+            <li>25 g de whey halal</li>
+            <li>250 ml d'eau + 1 banane</li>
+            <li>5 g de créatine</li>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">220<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">27<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">25<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">2<small>g</small></span></div>
+        </div>
+      </div>
+
+      <div class="meal">
+        <div class="meal-time">13h — Déjeuner<span class="hour">3/5</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Chili con carne maison (halal)</div>
+          <div class="meal-sub">Batch préparé à l'avance · Meal prep</div>
+          <ul class="meal-ing">
+            <li>200 g de chili (bœuf haché halal 5 % + haricots rouges + tomates + épices)</li>
+            <li>150 g de riz basmati cuit</li>
+            <li>1 c.à.s de yaourt grec 0 % en garniture</li>
+            <li>Coriandre, oignon rouge, citron vert, salsa</li>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">620<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">48<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">78<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">14<small>g</small></span></div>
+        </div>
+      </div>
+
+      <div class="meal">
+        <div class="meal-time">17h — Collation<span class="hour">4/5</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Planche salée ou 2 energy balls</div>
+          <div class="meal-sub">Au choix selon l'envie</div>
+          <ul class="meal-ing">
+            <li>Option 1 : 3 tranches de blanc de dinde halal + 30 g emmental + 1 œuf dur + tomates cerises + amandes</li>
+            <li>Option 2 : 2 energy balls maison (dattes-amandes-whey) + 1 thé vert</li>
+            <li>1 tisane ou thé détox</li>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">290<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">22<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">18<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">14<small>g</small></span></div>
+        </div>
+      </div>
+
+      <div class="meal">
+        <div class="meal-time">20h — Dîner pré-match<span class="hour">5/5</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Pâtes carbonara allégée au poulet</div>
+          <div class="meal-sub">Charge glucidique J-1 · Digestion facile</div>
+          <ul class="meal-ing">
+            <li>100 g de pâtes complètes crues</li>
+            <li>120 g de poulet halal en lanières (émincé à la poêle)</li>
+            <li>Sauce : 2 œufs + 40 g de parmesan + poivre (pas de crème)</li>
+            <li>Petits pois, champignons de Paris</li>
+            <span class="how">Pâtes + protéine maigre, digéré en 3-4h. Éviter les plats lourds ou épicés la veille du match.</span>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">680<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">50<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">85<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">18<small>g</small></span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="hydra">
+      <div class="hydra-ico">H₂O</div>
+      <div class="hydra-txt">
+        <strong>Pré-chargement hydrique J-1</strong> pour le match du lendemain. Vise 3 L minimum et sel régulier aux repas.
+        Couche-toi tôt : le sommeil avant match est aussi important que le repas.
+      </div>
+      <div class="hydra-vol">3,2 L</div>
+    </div>
+
+    <div class="day-total">
+      <div class="tt-lbl">Bilan journalier<strong>Muscu + J-1 match</strong></div>
+      <div class="tt kcal"><span class="n">2320</span><div class="u">kcal</div></div>
+      <div class="tt"><span class="n">183</span><div class="u">g Prot.</div></div>
+      <div class="tt"><span class="n">264</span><div class="u">g Gluc.</div></div>
+      <div class="tt"><span class="n">62</span><div class="u">g Lip.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DIMANCHE -->
+<section class="day match" id="dimanche">
+  <div class="wrap">
+    <div class="day-header">
+      <div>
+        <div class="day-number">Jour 07 / 07</div>
+        <div class="day-title"><em>Dimanche</em></div>
+      </div>
+      <div class="day-training">
+        Match officiel (club)<br>
+        <div class="chip match">🏆 15h · Performance · +300 kcal</div>
+      </div>
+    </div>
+
+    <div class="day-note match">
+      <strong>Jour de match — tu manges PLUS, pas moins.</strong> Le déficit calorique se lisse sur la semaine.
+      Timing optimal : gros petit-déj <strong>3h30 avant le coup d'envoi</strong>, collation <strong>1h30 avant</strong>, puis fenêtre récupération critique.
+    </div>
+
+    <div class="meals">
+
+      <div class="meal">
+        <div class="meal-time">11h30 — Petit-déj<span class="hour">1/6</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Porridge complet du sportif</div>
+          <div class="meal-sub">3h30 avant le coup d'envoi · Digestion longue</div>
+          <ul class="meal-ing">
+            <li>100 g de flocons d'avoine + 300 ml de lait demi-écrémé</li>
+            <li>1 c.à.s de miel + 1 banane + 100 g de fruits rouges</li>
+            <li>2 œufs + 30 g de blanc de dinde halal à côté</li>
+            <li>1 café + eau + pincée de sel</li>
+            <span class="how">Glucides complexes pour stockage long, protéines pour maintien musculaire. Éviter les lipides lourds.</span>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">770<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">42<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">110<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">18<small>g</small></span></div>
+        </div>
+      </div>
+
+      <div class="meal">
+        <div class="meal-time">13h30 — Pré-match<span class="hour">2/6</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Collation glucides rapides</div>
+          <div class="meal-sub">1h30 avant · Énergie immédiate disponible</div>
+          <ul class="meal-ing">
+            <li>2 tranches de pain de mie complet + 1 c.à.s de miel ou confiture</li>
+            <li>1 compote pomme sans sucre ajouté</li>
+            <li>Eau + pincée de sel (500 ml)</li>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">280<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">7<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">62<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">2<small>g</small></span></div>
+        </div>
+      </div>
+
+      <div class="meal">
+        <div class="meal-time">15h-17h — Match<span class="hour">3/6</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Ravitaillement sur le terrain</div>
+          <div class="meal-sub">Pendant l'effort · Glucides + électrolytes</div>
+          <ul class="meal-ing">
+            <li>Bouteille 750 ml isotonique maison (voir recette hydratation)</li>
+            <li>½ banane OU 1 compote à la mi-temps si match intense</li>
+            <li>Gorgées d'eau pure aux pauses</li>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">130<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">1<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">32<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">0<small>g</small></span></div>
+        </div>
+      </div>
+
+      <div class="meal">
+        <div class="meal-time">17h15 — Post-match<span class="hour">4/6</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Shake récup express (30 min max)</div>
+          <div class="meal-sub">Fenêtre métabolique critique</div>
+          <ul class="meal-ing">
+            <li>30 g de whey halal</li>
+            <li>1 banane + 30 g de flocons d'avoine mixés</li>
+            <li>300 ml de lait</li>
+            <li>5 g de créatine + jus d'½ citron</li>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">420<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">35<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">55<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">6<small>g</small></span></div>
+        </div>
+      </div>
+
+      <div class="meal">
+        <div class="meal-time">19h30 — Repas récup<span class="hour">5/6</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Buddha bowl poulet-riz-légumes</div>
+          <div class="meal-sub">2h après match · Recharge complète</div>
+          <ul class="meal-ing">
+            <li>150 g de poulet halal grillé (ou bœuf haché halal 5 %)</li>
+            <li>100 g de riz basmati cru cuit</li>
+            <li>½ avocat, betterave cuite, carotte râpée, épinards</li>
+            <li>Pois chiches rôtis (80 g cuits) + sauce tahini-citron</li>
+            <li>Graines de sésame, coriandre</li>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">720<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">48<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">85<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">22<small>g</small></span></div>
+        </div>
+      </div>
+
+      <div class="meal">
+        <div class="meal-time">22h — Dîner léger<span class="hour">6/6</span></div>
+        <div class="meal-body">
+          <div class="meal-title">Skyr, fruits & amandes</div>
+          <div class="meal-sub">Caséine lente · Sommeil anabolique</div>
+          <ul class="meal-ing">
+            <li>250 g de skyr nature</li>
+            <li>100 g de fruits rouges + 1 kiwi</li>
+            <li>25 g d'amandes + 1 c.à.c de miel</li>
+            <li>Infusion camomille + magnésium bisglycinate 300 mg</li>
+          </ul>
+        </div>
+        <div class="meal-macros">
+          <div class="m kcal"><span class="lbl">Énergie</span><span class="val">380<small>kcal</small></span></div>
+          <div class="m"><span class="lbl">Prot.</span><span class="val">32<small>g</small></span></div>
+          <div class="m"><span class="lbl">Gluc.</span><span class="val">30<small>g</small></span></div>
+          <div class="m"><span class="lbl">Lip.</span><span class="val">15<small>g</small></span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="hydra">
+      <div class="hydra-ico">H₂O</div>
+      <div class="hydra-txt">
+        <strong>Jour à forte perte hydrique.</strong> Isotonique pendant, eau + sel + jus de citron immédiatement après.
+        Vise à retrouver ton poids pré-match dans les 6h suivantes.
+      </div>
+      <div class="hydra-vol">4,0 L</div>
+    </div>
+
+    <div class="day-total">
+      <div class="tt-lbl">Bilan journalier<strong>Jour match</strong></div>
+      <div class="tt kcal"><span class="n">2700</span><div class="u">kcal</div></div>
+      <div class="tt"><span class="n">165</span><div class="u">g Prot.</div></div>
+      <div class="tt"><span class="n">374</span><div class="u">g Gluc.</div></div>
+      <div class="tt"><span class="n">63</span><div class="u">g Lip.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WEEKLY SUMMARY -->
+<section class="weekly-summary">
+  <div class="wrap">
+    <h2>Bilan <em>hebdomadaire</em>.</h2>
+
+    <div class="week-grid">
+      <div class="wd fast"><div class="d-abbr">Lun</div><div class="d-act">Jeûne</div><div class="d-kcal">2000</div><div class="d-p">130 g P</div></div>
+      <div class="wd train"><div class="d-abbr">Mar</div><div class="d-act">Foot</div><div class="d-kcal">2410</div><div class="d-p">170 g P</div></div>
+      <div class="wd train"><div class="d-abbr">Mer</div><div class="d-act">Muscu</div><div class="d-kcal">2530</div><div class="d-p">184 g P</div></div>
+      <div class="wd train"><div class="d-abbr">Jeu</div><div class="d-act">Foot</div><div class="d-kcal">2430</div><div class="d-p">167 g P</div></div>
+      <div class="wd train"><div class="d-abbr">Ven</div><div class="d-act">Muscu</div><div class="d-kcal">2400</div><div class="d-p">193 g P</div></div>
+      <div class="wd train"><div class="d-abbr">Sam</div><div class="d-act">Muscu</div><div class="d-kcal">2320</div><div class="d-p">183 g P</div></div>
+      <div class="wd match"><div class="d-abbr">Dim</div><div class="d-act">Match</div><div class="d-kcal">2700</div><div class="d-p">165 g P</div></div>
+    </div>
+
+    <div class="week-totals">
+      <div class="wt">
+        <div class="lbl">Moyenne calorique</div>
+        <div class="val">2 <em>399</em></div>
+        <div class="sub">kcal / jour · déficit ~450 kcal</div>
+      </div>
+      <div class="wt">
+        <div class="lbl">Moyenne protéines</div>
+        <div class="val">170<em>g</em></div>
+        <div class="sub">1,93 g/kg · pile dans la cible</div>
+      </div>
+      <div class="wt">
+        <div class="lbl">Total hebdo</div>
+        <div class="val">16 <em>790</em></div>
+        <div class="sub">kcal sur 7 jours</div>
+      </div>
+      <div class="wt">
+        <div class="lbl">Perte estimée</div>
+        <div class="val">0,5<em>kg</em></div>
+        <div class="sub">par semaine · dont ~85 % de gras</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RULES -->
+<section class="rules">
+  <div class="wrap">
+    <h2>7 règles <em>non-négociables</em>.</h2>
+    <div class="rules-grid">
+      <div class="rule">
+        <div class="rule-num">01</div>
+        <h3>Suhoor équilibré, iftar doux</h3>
+        <p>Suhoor : index glycémique bas, pas de café ni d'aliments salés. Iftar : commence par les dattes, puis soupe, puis plat principal. Mastique bien.</p>
+      </div>
+      <div class="rule">
+        <div class="rule-num">02</div>
+        <h3>Protéines à chaque repas</h3>
+        <p>Minimum 30 g par prise sur les 6 jours d'alimentation. Le corps synthétise mieux en flux régulier qu'avec un gros bolus unique.</p>
+      </div>
+      <div class="rule">
+        <div class="rule-num">03</div>
+        <h3>Sommeil = carburant caché</h3>
+        <p>8h minimum, surtout veille de match et jours post-foot. Une nuit écourtée annule les bénéfices nutritionnels de la journée.</p>
+      </div>
+      <div class="rule">
+        <div class="rule-num">04</div>
+        <h3>Pèse tes aliments 3 semaines</h3>
+        <p>Le temps de calibrer ton œil. Après, tu estimeras juste à vue. C'est la compétence n°1 d'une sèche réussie.</p>
+      </div>
+      <div class="rule">
+        <div class="rule-num">05</div>
+        <h3>Suivi hebdomadaire</h3>
+        <p>Pesée 3x/semaine à jeun (moyenne), photos le dimanche matin, tour de taille. Pas de panique sur les variations quotidiennes.</p>
+      </div>
+      <div class="rule">
+        <div class="rule-num">06</div>
+        <h3>1 cheat meal par semaine</h3>
+        <p>Pizza halal, burger maison, resto : oui, une fois. Après tes matchs du dimanche c'est idéal. Pas un cheat day, un cheat repas.</p>
+      </div>
+      <div class="rule">
+        <div class="rule-num">07</div>
+        <h3>Écoute tes signaux</h3>
+        <p>Fatigue persistante, baisse de perf, libido en chute : lève le pied. Remonte les calories sur mardi-mercredi (+200 kcal) ou insère un jour supplémentaire de repos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="sig">« Les abdos se dessinent en cuisine, s'endurcissent à la salle,<br>et se voient sur le terrain. »</div>
+    <div class="stamp">Protocole personnalisé · 88 kg / 1,88 m · Halal · Avril 2026</div>
+  </div>
+</footer>
+
+<!-- PWA Install button -->
+<button class="install-btn" id="installBtn" aria-label="Installer l'application">Installer l'app</button>
+
+<!-- Offline indicator -->
+<div class="offline-badge" id="offlineBadge">◦ Mode hors-ligne</div>
+
+<script>
+  // Active day highlight in sticky nav
+  const links = document.querySelectorAll('.daynav a');
+  const sections = document.querySelectorAll('.day');
+  function setActive() {
+    let current = '';
+    sections.forEach(sec => {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top <= 120 && rect.bottom >= 120) current = sec.id;
+    });
+    links.forEach(l => {
+      l.style.color = l.getAttribute('href') === '#' + current ? 'var(--ink)' : '';
+      l.style.background = l.getAttribute('href') === '#' + current ? 'var(--bg-elev)' : '';
+    });
+  }
+  window.addEventListener('scroll', setActive, { passive: true });
+  setActive();
+
+  // PWA — register service worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW registration failed:', err));
+    });
+  }
+
+  // PWA — install prompt handling
+  let deferredPrompt = null;
+  const installBtn = document.getElementById('installBtn');
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.classList.add('visible');
+  });
+  installBtn.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    installBtn.classList.remove('visible');
+  });
+  window.addEventListener('appinstalled', () => {
+    installBtn.classList.remove('visible');
+    deferredPrompt = null;
+  });
+
+  // Offline indicator
+  const offlineBadge = document.getElementById('offlineBadge');
+  function updateOnlineStatus() {
+    if (navigator.onLine) offlineBadge.classList.remove('visible');
+    else offlineBadge.classList.add('visible');
+  }
+  window.addEventListener('online', updateOnlineStatus);
+  window.addEventListener('offline', updateOnlineStatus);
+  updateOnlineStatus();
+</script>
+
+</body>
+</html>
