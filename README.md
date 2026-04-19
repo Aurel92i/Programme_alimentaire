@@ -76,7 +76,7 @@ Plan sur 7 jours calé sur un emploi du temps réel :
 
 | Jour | Activité | Kcal | Protéines |
 |---|---|---|---|
-| Lundi | Jeûne sunnah (suhoor/iftar) | 2000 | 130 g |
+| Lundi | Repos / récup post-match | 2220 | 164 g |
 | Mardi | Foot club (19h15) | 2410 | 170 g |
 | Mercredi | Muscu haut du corps | 2530 | 184 g |
 | Jeudi | Foot club (19h15) | 2430 | 167 g |
@@ -85,6 +85,8 @@ Plan sur 7 jours calé sur un emploi du temps réel :
 | Dimanche | Match officiel | 2700 | 165 g |
 
 **Profil :** 88 kg · 1,88 m · ~15 % MG · horizon 8 semaines.
+**Moyenne :** ~2 430 kcal/jour · 175 g protéines (1,99 g/kg).
+**Note :** jeûne sunnah optionnel certains jours de RTT / repos (hors planning type).
 
 ## 📄 Licence
 
